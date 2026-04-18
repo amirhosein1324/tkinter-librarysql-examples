@@ -12,7 +12,6 @@ s = LibraryDataAdapter.AuthorDataAdapter.search("")
 root = tk.Tk()
 root.geometry("500x600")
 
-
 def save():
     v1 = input1.get()
     v2 = input2.get()
@@ -27,7 +26,6 @@ def save():
         input3.delete(0, tk.END)
     else:
         pass
-
 
 def update_listbox():
     lb.delete(0, tk.END)
@@ -72,7 +70,7 @@ text3.grid(row=6, column=1)
 input3 = tk.Entry(root)
 input3.grid(row=6, column=2, sticky="nsew")
 
-buuton1 = tk.Button(root, text="save", bg="#1b5fc4", fg="white", command=save)
+buuton1 = tk.Button(root, text="save", bg="#1b5fc4", fg="red", command=save)
 buuton1.grid(row=9, column=1, sticky="nsew")
 
 text_frame = tk.Frame(root)
