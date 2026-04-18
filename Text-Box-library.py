@@ -3,7 +3,6 @@ import model
 import sqlite3
 import tkinter as tk
 
-
 connection = sqlite3.connect("NewLibrary.db")
 cursor = connection.cursor()
 
@@ -17,7 +16,6 @@ for i in s:
 
 root = tk.Tk()
 root.geometry("500x600")
-
 
 def save():
     v1 = input1.get()
