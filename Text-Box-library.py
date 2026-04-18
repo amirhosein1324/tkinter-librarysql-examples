@@ -64,7 +64,7 @@ text1 = tk.Label(root, text="name :",)
 text1.grid(row=2, column=1)
 input1 = tk.Entry(root)
 input1.grid(row=2, column=2, sticky="nsew")
-#
+
 text2 = tk.Label(root, text="birthdate :",)
 text2.grid(row=4, column=1)
 input2 = tk.Entry(root)
