@@ -34,8 +34,7 @@ def update_listbox():
     lb.delete(0, tk.END)
     s = LibraryDataAdapter.AuthorDataAdapter.search("")
     for i in s:
-        lb.insert(
-            tk.END, f"id: {i.id}, name: {i.name}, birthdate: {i.birthdate}, nationality: {i.nationality}")
+        lb.insert(tk.END, f"id: {i.id}, name: {i.name}, birthdate: {i.birthdate}, nationality: {i.nationality}")
 
 
 def print_selected_items(event=None):
@@ -109,8 +108,7 @@ text_frame.grid(row=10, column=1, columnspan=4, sticky="nsew", padx=5, pady=5)
 scrollbar = tk.Scrollbar(text_frame)
 scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
 
-lb = tk.Listbox(text_frame, font=("Courier New", 8),
-                yscrollcommand=scrollbar.set,)
+lb = tk.Listbox(text_frame, font=("Courier New", 8), yscrollcommand=scrollbar.set,)
 lb.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
 
 scrollbar.config(command=lb.yview)
