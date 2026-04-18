@@ -3,6 +3,7 @@ import model
 import sqlite3
 import tkinter as tk
 
+
 connection = sqlite3.connect("NewLibrary.db")
 cursor = connection.cursor()
 
@@ -11,6 +12,7 @@ s = LibraryDataAdapter.AuthorDataAdapter.search("")
 
 root = tk.Tk()
 root.geometry("500x600")
+
 
 def save():
     v1 = input1.get()
@@ -27,12 +29,39 @@ def save():
     else:
         pass
 
+
 def update_listbox():
     lb.delete(0, tk.END)
     s = LibraryDataAdapter.AuthorDataAdapter.search("")
     for i in s:
         lb.insert(
             tk.END, f"id: {i.id}, name: {i.name}, birthdate: {i.birthdate}, nationality: {i.nationality}")
+
+
+def print_selected_items(event=None):
+    selected_indices = lb.curselection()
+    if not selected_indices:
+        return
+
+    selected_items = [lb.get(i) for i in selected_indices]
+    print("Selected items:", selected_items)
+    s1 = selected_items[0].split(",")
+    s2 = s1[0].split("id: ")
+    id1 = int(s2[1])
+
+    properties = LibraryDataAdapter.AuthorDataAdapter.get_one(id1)
+    for i in properties:
+        id1 = i.id
+        name1 = i.name
+        birthdate1 = i.birthdate
+        nationality1 = i.nationality
+
+    input1.delete(0, tk.END)
+    input2.delete(0, tk.END)
+    input3.delete(0, tk.END)
+    input1.insert(0, name1)
+    input2.insert(0, birthdate1)
+    input3.insert(0, nationality1)
 
 
 root.grid_rowconfigure(0, weight=1)
@@ -46,9 +75,10 @@ root.grid_rowconfigure(7, weight=1)
 root.grid_rowconfigure(8, weight=1)
 root.grid_rowconfigure(9, weight=1)
 root.grid_rowconfigure(10, weight=20)
-root.grid_rowconfigure(11, weight=20)
-root.grid_rowconfigure(12, weight=1)
+root.grid_rowconfigure(11, weight=1)
+root.grid_rowconfigure(12, weight=20)
 root.grid_rowconfigure(13, weight=1)
+root.grid_rowconfigure(14, weight=1)
 
 root.grid_columnconfigure(0, weight=1)
 root.grid_columnconfigure(1, weight=1)
@@ -70,8 +100,8 @@ text3.grid(row=6, column=1)
 input3 = tk.Entry(root)
 input3.grid(row=6, column=2, sticky="nsew")
 
-buuton1 = tk.Button(root, text="save", bg="#1b5fc4", fg="red", command=save)
-buuton1.grid(row=9, column=1, sticky="nsew")
+button1 = tk.Button(root, text="save", bg="#1b5fc4", fg="white", command=save)
+button1.grid(row=9, column=1, sticky="nsew")
 
 text_frame = tk.Frame(root)
 text_frame.grid(row=10, column=1, columnspan=4, sticky="nsew", padx=5, pady=5)
@@ -80,11 +110,14 @@ scrollbar = tk.Scrollbar(text_frame)
 scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
 
 lb = tk.Listbox(text_frame, font=("Courier New", 8),
-                yscrollcommand=scrollbar.set)
+                yscrollcommand=scrollbar.set,)
 lb.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
 
 scrollbar.config(command=lb.yview)
 
 update_listbox()
+
+
+lb.bind('<<ListboxSelect>>', lambda event: print_selected_items())
 
 root.mainloop()
