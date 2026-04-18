@@ -538,8 +538,6 @@ class BookDataAdapter:
             release_date = datetime.date.fromisoformat(row[5])
             price = row[6]
 
-            # book_categories = [categories[categories.index(cat)] for cat in [
-            #     cat_row[7] for cat_row in table if cat_row[0] == book_id] if cat is not None and not cat in book_categories]
             book_categories = []
 
             for cat_row in table:
@@ -549,8 +547,6 @@ class BookDataAdapter:
                     book_categories.append(
                         categories[categories.index(cat_row[8])])
 
-        #     book_authors = [authors[authors.index(author)] for author in [
-        #         author_row[8] for author_row in table if author_row[0] == book_id] if author is not None]
             book_authors = []
 
             for auth_row in table:
@@ -559,32 +555,24 @@ class BookDataAdapter:
 
                     book_authors.append(authors[authors.index(auth_row[7])])
 
-        #     book_languages = [languages[languages.index(language)] for language in [
-        #         language_row[9] for language_row in table if language_row[0] == book_id] if language is not None]
             book_languages = []
             for lang_row in table:
                 if lang_row[0] == book_id and lang_row[10] is not None and lang_row[10] not in book_languages:
                     book_languages.append(
                         languages[languages.index(lang_row[10])])
-
-        #     book_designers = [cover_designers[cover_designers.index(designer)] for designer in [
-        #         designer_row[10] for designer_row in table if designer_row[0] == book_id] if designer is not None]
+                    
             book_designers = []
             for des_row in table:
                 if des_row[0] == book_id and des_row[9] is not None and des_row[9] not in book_designers:
                     book_designers.append(
                         cover_designers[cover_designers.index(des_row[9])])
 
-        #     book_translators = [translators[translators.index(translator)] for translator in [
-        #         translator_row[11] for translator_row in table if translator_row[0] == book_id] if translator is not None]
             book_translators = []
             for tran_row in table:
                 if tran_row[0] == book_id and tran_row[11] is not None and tran_row[11] not in book_translators:
                     book_translators.append(
                         translators[translators.index(tran_row[11])])
 
-        #     book_resources = [resources[resources.index(resource)] for resource in [
-        #         resources_row[12] for resources_row in table if resources_row[0] == book_id] if resource is not None]
             book_resources = []
             for res_row in table:
                 if res_row[0] == book_id and res_row[12] is not None and res_row[12] not in book_resources:
