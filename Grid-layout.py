@@ -4,7 +4,6 @@ from PyQt5.QtWidgets import (
     QLineEdit, QPushButton, QLabel, QMessageBox
 )
 
-
 def greet_user():
     name = name_input.text().strip()
     age = age_input.text().strip()
@@ -26,7 +25,7 @@ if __name__ == "__main__":
     name_input = QLineEdit()
     name_input.setPlaceholderText("insert your name...")
 
-    age_label = QLabel("Name:")
+    age_label = QLabel("Age:")
     age_input = QLineEdit()
     age_input.setPlaceholderText("insert your age..")
 
