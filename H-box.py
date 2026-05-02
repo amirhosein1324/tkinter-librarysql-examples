@@ -7,7 +7,7 @@ from PyQt5.QtWidgets import (
 def greet_user():
     name = name_input.text().strip()
     if name:
-        greeting_label.setText(f"hello dear{name}")
+        greeting_label.setText(f"hello dear {name}")
     else:
         QMessageBox.warning(window, "error", "please insert your name.")
 
