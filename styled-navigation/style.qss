@@ -95,11 +95,14 @@ QPushButton#SideButton {
 
 QPushButton#SideButton:hover {
     background-color: #3f5870;
+    text-decoration: underline;
 }
 
 QPushButton#SideButton:checked {
     background-color: #1abc9c;
+    text-decoration: underline;
 }
+
 
 QLabel#TitleLabel {
     font-size: 20px;
