@@ -10,7 +10,6 @@ main_win.resize(400, 300)
 def exit_app():
     app.quit()
 
-
 file_menu = main_win.menuBar().addMenu("File")
 file_menu.addAction(QAction("New", main_win))
 file_menu.addAction(QAction("Save", main_win))
